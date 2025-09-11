@@ -2,27 +2,31 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>GCSU MIS Starter Kit</title>
+    <title>Chandler's Sneaker Vault</title>
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         :root {
-            --gcsu-blue: #003399;
-            --gcsu-green: #006633;
-            --gcsu-light-blue: #e6f2ff;
-            --gcsu-light-green: #e6f7e6;
+            --bred-black: #000000;
+            --bred-red: #dc143c;
+            --bred-white: #ffffff;
+            --bred-gray: #2a2a2a;
+            --bred-light-gray: #f8f8f8;
+            --bred-dark-red: #b91c3c;
         }
         
         body {
-            background: linear-gradient(135deg, var(--gcsu-light-blue) 0%, #ffffff 50%, var(--gcsu-light-green) 100%);
+            background: linear-gradient(135deg, var(--bred-light-gray) 0%, var(--bred-white) 50%, #e8e8e8 100%);
             min-height: 100vh;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--bred-black);
         }
         
         .navbar-gcsu {
-            background: linear-gradient(90deg, var(--gcsu-blue) 0%, var(--gcsu-green) 100%);
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(90deg, var(--bred-black) 0%, var(--bred-gray) 100%);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
             padding: 1rem 0;
+            border-bottom: 3px solid var(--bred-red);
         }
         
         .navbar-brand {
@@ -32,7 +36,7 @@
         }
         
         .navbar-brand:hover {
-            color: #f8f9fa !important;
+            color: var(--bred-red) !important;
             transform: scale(1.05);
             transition: all 0.3s ease;
         }
@@ -47,8 +51,8 @@
         }
         
         .navbar-nav .nav-link:hover {
-            color: white !important;
-            background: rgba(255, 255, 255, 0.2);
+            color: var(--bred-red) !important;
+            background: rgba(220, 20, 60, 0.1);
             transform: translateY(-2px);
         }
         
@@ -68,37 +72,48 @@
         }
         
         .alert-success {
-            background: linear-gradient(45deg, var(--gcsu-green), #28a745);
+            background: linear-gradient(45deg, var(--bred-black), var(--bred-red));
             color: white;
+            border: 2px solid var(--bred-red);
         }
         
         .btn-primary {
-            background: linear-gradient(45deg, var(--gcsu-blue), var(--gcsu-green));
-            border: none;
-            border-radius: 25px;
+            background: linear-gradient(45deg, var(--bred-red), var(--bred-black));
+            border: 2px solid var(--bred-red);
+            border-radius: 8px;
             padding: 0.5rem 1.5rem;
-            font-weight: 500;
+            font-weight: 600;
+            color: white;
             transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         
         .btn-primary:hover {
+            background: linear-gradient(45deg, var(--bred-dark-red), var(--bred-black));
             transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 51, 153, 0.3);
+            box-shadow: 0 6px 15px rgba(220, 20, 60, 0.4);
+            border-color: var(--bred-white);
         }
         
         .card {
-            border: none;
-            border-radius: 15px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--bred-red);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
             transition: transform 0.3s ease;
+            background: var(--bred-white);
         }
         
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(220, 20, 60, 0.2);
+            border-color: var(--bred-black);
         }
         
         h1, h2, h3 {
-            color: var(--gcsu-blue);
+            color: var(--bred-black);
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(220, 20, 60, 0.1);
         }
         
         .table {
@@ -108,28 +123,45 @@
         }
         
         .table thead th {
-            background: linear-gradient(90deg, var(--gcsu-blue), var(--gcsu-green));
+            background: linear-gradient(90deg, var(--bred-black), var(--bred-red));
             color: white;
-            border: none;
-            font-weight: 600;
+            border: 1px solid var(--bred-red);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-gcsu">
         <a class="navbar-brand" href="{{ url_for('index') }}">
-            <i class="fas fa-home me-2"></i>GCSU MIS Starter Kit
+            <i class="fas fa-home me-2"></i>Chandler's Sneaker Vault
         </a>
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('home') }}">
+                        <i class="fas fa-shoe-prints me-1"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('shop') }}">
+                        <i class="fas fa-shopping-bag me-1"></i>Shop
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('releases') }}">
+                        <i class="fas fa-calendar-alt me-1"></i>Releases
+                    </a>
+                </li>
                 <li class="nav-item">
                     <a class="nav-link" href="{{ url_for('about') }}">
                         <i class="fas fa-info-circle me-1"></i>About
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('examples.show_examples') }}">
-                        <i class="fas fa-database me-1"></i>Examples
+                    <a class="nav-link" href="{{ url_for('orders') }}">
+                        <i class="fas fa-receipt me-1"></i>Orders
                     </a>
                 </li>
             </ul>

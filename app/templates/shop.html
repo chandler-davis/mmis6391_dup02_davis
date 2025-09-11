@@ -1,0 +1,429 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="text-center mb-4" style="color: var(--primary-black);">
+            <i class="fas fa-shopping-bag me-3" style="color: var(--primary-red);"></i>
+            Shop Sneakers
+        </h1>
+        <p class="text-center lead mb-5" style="color: var(--primary-black);">
+            Browse our extensive collection with advanced filtering options
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Filters Sidebar -->
+    <div class="col-md-3 mb-4">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(90deg, var(--primary-red), var(--primary-black)); color: white;">
+                <h5 class="mb-0">
+                    <i class="fas fa-filter me-2"></i>Filters
+                </h5>
+            </div>
+            <div class="card-body">
+                <!-- Brand Filter -->
+                <div class="mb-4">
+                    <h6 style="color: var(--primary-black); font-weight: bold;">Brand</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="nike" id="nike">
+                        <label class="form-check-label" for="nike">Nike</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="jordan" id="jordan">
+                        <label class="form-check-label" for="jordan">Air Jordan</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="adidas" id="adidas">
+                        <label class="form-check-label" for="adidas">Adidas</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="newbalance" id="newbalance">
+                        <label class="form-check-label" for="newbalance">New Balance</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="vans" id="vans">
+                        <label class="form-check-label" for="vans">Vans</label>
+                    </div>
+                </div>
+
+                <!-- Size Filter -->
+                <div class="mb-4">
+                    <h6 style="color: var(--primary-black); font-weight: bold;">Size</h6>
+                    <select class="form-select" id="sizeFilter">
+                        <option value="">All Sizes</option>
+                        <option value="7">7</option>
+                        <option value="7.5">7.5</option>
+                        <option value="8">8</option>
+                        <option value="8.5">8.5</option>
+                        <option value="9">9</option>
+                        <option value="9.5">9.5</option>
+                        <option value="10">10</option>
+                        <option value="10.5">10.5</option>
+                        <option value="11">11</option>
+                        <option value="11.5">11.5</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                    </select>
+                </div>
+
+                <!-- Price Filter -->
+                <div class="mb-4">
+                    <h6 style="color: var(--primary-black); font-weight: bold;">Price Range</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="priceRange" value="under100" id="under100">
+                        <label class="form-check-label" for="under100">Under $100</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="priceRange" value="100-200" id="100-200">
+                        <label class="form-check-label" for="100-200">$100 - $200</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="priceRange" value="200-500" id="200-500">
+                        <label class="form-check-label" for="200-500">$200 - $500</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="priceRange" value="over500" id="over500">
+                        <label class="form-check-label" for="over500">Over $500</label>
+                    </div>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="mb-4">
+                    <h6 style="color: var(--primary-black); font-weight: bold;">Category</h6>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="basketball" id="basketball">
+                        <label class="form-check-label" for="basketball">Basketball</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="running" id="running">
+                        <label class="form-check-label" for="running">Running</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="lifestyle" id="lifestyle">
+                        <label class="form-check-label" for="lifestyle">Lifestyle</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="skateboarding" id="skateboarding">
+                        <label class="form-check-label" for="skateboarding">Skateboarding</label>
+                    </div>
+                </div>
+
+                <!-- Color Filter -->
+                <div class="mb-4">
+                    <h6 style="color: var(--primary-black); font-weight: bold;">Color</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                        <div class="color-option" data-color="black" style="width: 30px; height: 30px; background-color: black; border: 2px solid #ccc; border-radius: 50%; cursor: pointer;"></div>
+                        <div class="color-option" data-color="white" style="width: 30px; height: 30px; background-color: white; border: 2px solid #ccc; border-radius: 50%; cursor: pointer;"></div>
+                        <div class="color-option" data-color="red" style="width: 30px; height: 30px; background-color: red; border: 2px solid #ccc; border-radius: 50%; cursor: pointer;"></div>
+                        <div class="color-option" data-color="blue" style="width: 30px; height: 30px; background-color: blue; border: 2px solid #ccc; border-radius: 50%; cursor: pointer;"></div>
+                        <div class="color-option" data-color="green" style="width: 30px; height: 30px; background-color: green; border: 2px solid #ccc; border-radius: 50%; cursor: pointer;"></div>
+                        <div class="color-option" data-color="gray" style="width: 30px; height: 30px; background-color: gray; border: 2px solid #ccc; border-radius: 50%; cursor: pointer;"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary w-100 mb-2" onclick="applyFilters()">
+                    <i class="fas fa-search me-2"></i>Apply Filters
+                </button>
+                <button class="btn btn-outline-secondary w-100" onclick="clearFilters()">
+                    <i class="fas fa-times me-2"></i>Clear All
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="col-md-9">
+        <!-- Sort and View Options -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <label for="sortBy" class="form-label me-2 mb-0" style="color: var(--primary-black);">Sort by:</label>
+                    <select class="form-select" id="sortBy" style="max-width: 200px;">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="newest">Newest First</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-6 text-end">
+                <span class="text-muted" id="resultsCount">Showing 24 of 156 products</span>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row" id="productGrid">
+            <!-- Sample Product Cards -->
+            <div class="col-lg-4 col-md-6 mb-4 product-item" data-brand="jordan" data-price="185" data-category="basketball" data-color="red">
+                <div class="card h-100 product-card">
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
+                        <i class="fas fa-shoe-prints fa-3x" style="color: var(--primary-red);"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--primary-black);">Air Jordan 1 Retro High</h5>
+                        <p class="card-text text-muted">Chicago Reimagined</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5" style="color: var(--primary-red);">$185</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 product-item" data-brand="nike" data-price="120" data-category="running" data-color="blue">
+                <div class="card h-100 product-card">
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
+                        <i class="fas fa-running fa-3x" style="color: var(--primary-red);"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--primary-black);">Nike Air Max 270</h5>
+                        <p class="card-text text-muted">Blue/White</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5" style="color: var(--primary-red);">$120</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 product-item" data-brand="adidas" data-price="95" data-category="lifestyle" data-color="white">
+                <div class="card h-100 product-card">
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
+                        <i class="fas fa-shoe-prints fa-3x" style="color: var(--primary-red);"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--primary-black);">Adidas Stan Smith</h5>
+                        <p class="card-text text-muted">White/Green</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5" style="color: var(--primary-red);">$95</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 product-item" data-brand="newbalance" data-price="140" data-category="running" data-color="gray">
+                <div class="card h-100 product-card">
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
+                        <i class="fas fa-running fa-3x" style="color: var(--primary-red);"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--primary-black);">New Balance 990v5</h5>
+                        <p class="card-text text-muted">Gray/White</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5" style="color: var(--primary-red);">$140</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 product-item" data-brand="vans" data-price="65" data-category="skateboarding" data-color="black">
+                <div class="card h-100 product-card">
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
+                        <i class="fas fa-shoe-prints fa-3x" style="color: var(--primary-red);"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--primary-black);">Vans Old Skool</h5>
+                        <p class="card-text text-muted">Black/White</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5" style="color: var(--primary-red);">$65</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 mb-4 product-item" data-brand="jordan" data-price="200" data-category="basketball" data-color="black">
+                <div class="card h-100 product-card">
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
+                        <i class="fas fa-basketball-ball fa-3x" style="color: var(--primary-red);"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" style="color: var(--primary-black);">Air Jordan 4 Retro</h5>
+                        <p class="card-text text-muted">Black Cat</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="h5" style="color: var(--primary-red);">$200</span>
+                            <button class="btn btn-primary btn-sm">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Product pagination" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1">Previous</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Color filter selection
+    document.querySelectorAll('.color-option').forEach(option => {
+        option.addEventListener('click', function() {
+            // Remove active class from all color options
+            document.querySelectorAll('.color-option').forEach(opt => {
+                opt.style.border = '2px solid #ccc';
+            });
+            // Add active class to clicked option
+            this.style.border = '3px solid var(--primary-red)';
+        });
+    });
+
+    // Apply filters function
+    function applyFilters() {
+        // Get selected brands
+        const selectedBrands = [];
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+            if (['nike', 'jordan', 'adidas', 'newbalance', 'vans'].includes(checkbox.value)) {
+                selectedBrands.push(checkbox.value);
+            }
+        });
+
+        // Get selected categories
+        const selectedCategories = [];
+        document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+            if (['basketball', 'running', 'lifestyle', 'skateboarding'].includes(checkbox.value)) {
+                selectedCategories.push(checkbox.value);
+            }
+        });
+
+        // Get price range
+        const selectedPriceRange = document.querySelector('input[name="priceRange"]:checked')?.value;
+
+        // Get selected color
+        const selectedColor = document.querySelector('.color-option[style*="var(--primary-red)"]')?.dataset.color;
+
+        // Filter products
+        const products = document.querySelectorAll('.product-item');
+        let visibleCount = 0;
+
+        products.forEach(product => {
+            let show = true;
+
+            // Filter by brand
+            if (selectedBrands.length > 0) {
+                const productBrand = product.dataset.brand;
+                if (!selectedBrands.includes(productBrand)) {
+                    show = false;
+                }
+            }
+
+            // Filter by category
+            if (selectedCategories.length > 0) {
+                const productCategory = product.dataset.category;
+                if (!selectedCategories.includes(productCategory)) {
+                    show = false;
+                }
+            }
+
+            // Filter by price range
+            if (selectedPriceRange) {
+                const productPrice = parseInt(product.dataset.price);
+                switch (selectedPriceRange) {
+                    case 'under100':
+                        if (productPrice >= 100) show = false;
+                        break;
+                    case '100-200':
+                        if (productPrice < 100 || productPrice > 200) show = false;
+                        break;
+                    case '200-500':
+                        if (productPrice < 200 || productPrice > 500) show = false;
+                        break;
+                    case 'over500':
+                        if (productPrice <= 500) show = false;
+                        break;
+                }
+            }
+
+            // Filter by color
+            if (selectedColor) {
+                const productColor = product.dataset.color;
+                if (productColor !== selectedColor) {
+                    show = false;
+                }
+            }
+
+            // Show/hide product
+            if (show) {
+                product.style.display = 'block';
+                visibleCount++;
+            } else {
+                product.style.display = 'none';
+            }
+        });
+
+        // Update results count
+        document.getElementById('resultsCount').textContent = `Showing ${visibleCount} products`;
+    }
+
+    // Clear filters function
+    function clearFilters() {
+        // Clear checkboxes
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+
+        // Clear radio buttons
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.checked = false;
+        });
+
+        // Clear color selection
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.style.border = '2px solid #ccc';
+        });
+
+        // Clear size selection
+        document.getElementById('sizeFilter').value = '';
+
+        // Show all products
+        document.querySelectorAll('.product-item').forEach(product => {
+            product.style.display = 'block';
+        });
+
+        // Reset results count
+        document.getElementById('resultsCount').textContent = 'Showing 6 of 6 products';
+    }
+
+    // Sort functionality
+    document.getElementById('sortBy').addEventListener('change', function() {
+        const sortValue = this.value;
+        const productGrid = document.getElementById('productGrid');
+        const products = Array.from(productGrid.querySelectorAll('.product-item'));
+
+        products.sort((a, b) => {
+            switch (sortValue) {
+                case 'price-low':
+                    return parseInt(a.dataset.price) - parseInt(b.dataset.price);
+                case 'price-high':
+                    return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+                case 'newest':
+                case 'popular':
+                case 'featured':
+                default:
+                    return 0; // Keep original order
+            }
+        });
+
+        // Re-append sorted products
+        products.forEach(product => productGrid.appendChild(product));
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron text-center" style="background: linear-gradient(135deg, var(--bred-light-gray) 0%, var(--bred-white) 50%, #e8e8e8 100%); border: 2px solid var(--bred-red); border-radius: 8px; padding: 3rem; box-shadow: 0 6px 20px rgba(220, 20, 60, 0.1);">
+            <h1 class="display-4" style="color: var(--bred-black); font-weight: bold;">
+                Welcome to Chandler's Sneaker Vault
+            </h1>
+            <div class="my-4">
+                <img src="{{ url_for('static', filename='images/shoes.png') }}" alt="Sneaker Collection" style="max-width: 100%; height: auto; max-height: 300px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);">
+            </div>
+            <p class="lead" style="color: var(--bred-black); margin-top: 1.5rem;">
+                Discover the finest collection of premium sneakers, from classic retros to the latest drops
+            </p>
+            <hr class="my-4" style="border-color: var(--bred-red); border-width: 2px;">
+            <p style="color: var(--bred-black);">
+                Explore our curated selection of authentic sneakers from top brands
+            </p>
+            <a class="btn btn-primary btn-lg" href="#featured" role="button">
+                <i class="fas fa-search me-2"></i>Browse Collection
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5" id="featured">
+    <div class="col-12">
+        <h2 class="text-center mb-4" style="color: var(--primary-black);">
+            <i class="fas fa-star me-2" style="color: var(--primary-red);"></i>
+            Featured Collections
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-basketball-ball fa-3x mb-3" style="color: var(--primary-red);"></i>
+                <h5 class="card-title" style="color: var(--primary-black);">Jordan Collection</h5>
+                <p class="card-text">Iconic Air Jordan sneakers from every era, including rare and limited editions.</p>
+                <a href="#" class="btn btn-primary">Explore Jordans</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-running fa-3x mb-3" style="color: var(--primary-red);"></i>
+                <h5 class="card-title" style="color: var(--primary-black);">Nike Collection</h5>
+                <p class="card-text">Premium Nike sneakers including Air Max, React, and exclusive collaborations.</p>
+                <a href="#" class="btn btn-primary">Shop Nike</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-shoe-prints fa-3x mb-3" style="color: var(--primary-red);"></i>
+                <h5 class="card-title" style="color: var(--primary-black);">Lifestyle Sneakers</h5>
+                <p class="card-text">Stylish everyday sneakers from Adidas, New Balance, and other top brands.</p>
+                <a href="#" class="btn btn-primary">Browse Lifestyle</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <h2 class="text-center mb-4" style="color: var(--primary-black);">
+            <i class="fas fa-fire me-2" style="color: var(--primary-red);"></i>
+            Latest Drops
+        </h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title" style="color: var(--primary-black);">
+                    <i class="fas fa-clock me-2" style="color: var(--primary-red);"></i>
+                    New Arrivals
+                </h5>
+                <p class="card-text">Check out the latest sneaker releases that just hit our vault. Limited quantities available!</p>
+                <a href="#" class="btn btn-primary">View New Arrivals</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title" style="color: var(--primary-black);">
+                    <i class="fas fa-gem me-2" style="color: var(--primary-red);"></i>
+                    Rare Finds
+                </h5>
+                <p class="card-text">Discover exclusive and hard-to-find sneakers that every collector needs in their vault.</p>
+                <a href="#" class="btn btn-primary">Explore Rare Finds</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5 mb-4">
+    <div class="col-12">
+        <div class="alert alert-success text-center" style="background: linear-gradient(45deg, var(--primary-red), #dc3545); border: none;">
+            <h4 class="mb-3">
+                <i class="fas fa-envelope me-2"></i>
+                Stay Updated
+            </h4>
+            <p class="mb-3">Get notified about new drops, restocks, and exclusive deals!</p>
+            <button class="btn btn-light btn-lg" style="color: var(--primary-black); font-weight: 500;">
+                <i class="fas fa-bell me-2"></i>
+                Subscribe for Updates
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="text-center mb-4" style="color: var(--primary-black);">
+            <i class="fas fa-calendar-alt me-3" style="color: var(--primary-red);"></i>
+            Upcoming Releases
+        </h1>
+        <p class="text-center lead mb-5" style="color: var(--primary-black);">
+            Stay ahead of the game with exclusive access to the hottest upcoming drops
+        </p>
+    </div>
+</div>
+
+<!-- Release Calendar Navigation -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(90deg, var(--primary-red), var(--primary-black)); color: white;">
+                <h5 class="mb-0">
+                    <i class="fas fa-clock me-2"></i>Release Calendar
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-2 col-4 mb-3">
+                        <button class="btn btn-outline-primary w-100 release-filter active" data-filter="all">
+                            All Releases
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-4 mb-3">
+                        <button class="btn btn-outline-primary w-100 release-filter" data-filter="this-week">
+                            This Week
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-4 mb-3">
+                        <button class="btn btn-outline-primary w-100 release-filter" data-filter="next-week">
+                            Next Week
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-4 mb-3">
+                        <button class="btn btn-outline-primary w-100 release-filter" data-filter="this-month">
+                            This Month
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-4 mb-3">
+                        <button class="btn btn-outline-primary w-100 release-filter" data-filter="jordan">
+                            Jordan Brand
+                        </button>
+                    </div>
+                    <div class="col-md-2 col-4 mb-3">
+                        <button class="btn btn-outline-primary w-100 release-filter" data-filter="nike">
+                            Nike
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Countdown Banner for Next Major Release -->
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="card" style="background: linear-gradient(135deg, var(--light-red) 0%, #ffffff 50%, var(--light-black) 100%);">
+            <div class="card-body text-center p-5">
+                <h3 class="mb-3" style="color: var(--primary-black);">
+                    <i class="fas fa-fire me-2" style="color: var(--primary-red);"></i>
+                    Next Major Drop
+                </h3>
+                <h2 style="color: var(--primary-black);">Air Jordan 1 High "Lost and Found"</h2>
+                <p class="lead mb-4" style="color: var(--primary-black);">Saturday, January 27, 2024 at 10:00 AM EST</p>
+                
+                <!-- Countdown Timer -->
+                <div class="row justify-content-center mb-4">
+                    <div class="col-2 col-md-1">
+                        <div class="text-center">
+                            <h3 id="days" style="color: var(--primary-red);">05</h3>
+                            <small style="color: var(--primary-black);">Days</small>
+                        </div>
+                    </div>
+                    <div class="col-2 col-md-1">
+                        <div class="text-center">
+                            <h3 id="hours" style="color: var(--primary-red);">14</h3>
+                            <small style="color: var(--primary-black);">Hours</small>
+                        </div>
+                    </div>
+                    <div class="col-2 col-md-1">
+                        <div class="text-center">
+                            <h3 id="minutes" style="color: var(--primary-red);">32</h3>
+                            <small style="color: var(--primary-black);">Minutes</small>
+                        </div>
+                    </div>
+                    <div class="col-2 col-md-1">
+                        <div class="text-center">
+                            <h3 id="seconds" style="color: var(--primary-red);">18</h3>
+                            <small style="color: var(--primary-black);">Seconds</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-bell me-2"></i>Set Reminder
+                </button>
+                <button class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-info-circle me-2"></i>More Details
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Releases Grid -->
+<div class="row">
+    <!-- Release 1 -->
+    <div class="col-lg-4 col-md-6 mb-4 release-item" data-brand="jordan" data-week="this-week" data-date="2024-01-25">
+        <div class="card h-100">
+            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 250px; background-color: #f8f9fa; position: relative;">
+                <i class="fas fa-basketball-ball fa-4x" style="color: var(--primary-red);"></i>
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge bg-danger">Hot</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="text-muted mb-0">JORDAN BRAND</h6>
+                    <span class="badge" style="background-color: var(--primary-red);">Jan 25</span>
+                </div>
+                <h5 class="card-title" style="color: var(--primary-black);">Air Jordan 4 Retro "Frozen Moments"</h5>
+                <p class="card-text text-muted">White/Metallic Silver-Pure Platinum</p>
+                <div class="mb-3">
+                    <strong style="color: var(--primary-red);">$210.00</strong>
+                    <span class="text-muted ms-2">Retail Price</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-bell me-2"></i>Notify Me
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Release 2 -->
+    <div class="col-lg-4 col-md-6 mb-4 release-item" data-brand="nike" data-week="this-week" data-date="2024-01-26">
+        <div class="card h-100">
+            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 250px; background-color: #f8f9fa; position: relative;">
+                <i class="fas fa-running fa-4x" style="color: var(--primary-red);"></i>
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge bg-warning">Limited</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="text-muted mb-0">NIKE</h6>
+                    <span class="badge" style="background-color: var(--primary-red);">Jan 26</span>
+                </div>
+                <h5 class="card-title" style="color: var(--primary-black);">Nike Dunk Low "Panda 2.0"</h5>
+                <p class="card-text text-muted">Black/White-Black</p>
+                <div class="mb-3">
+                    <strong style="color: var(--primary-red);">$110.00</strong>
+                    <span class="text-muted ms-2">Retail Price</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-bell me-2"></i>Notify Me
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Release 3 -->
+    <div class="col-lg-4 col-md-6 mb-4 release-item" data-brand="jordan" data-week="next-week" data-date="2024-02-01">
+        <div class="card h-100">
+            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 250px; background-color: #f8f9fa; position: relative;">
+                <i class="fas fa-shoe-prints fa-4x" style="color: var(--primary-red);"></i>
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge bg-success">SNKRS</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="text-muted mb-0">JORDAN BRAND</h6>
+                    <span class="badge" style="background-color: var(--primary-red);">Feb 1</span>
+                </div>
+                <h5 class="card-title" style="color: var(--primary-black);">Air Jordan 1 Low "Reverse Bred"</h5>
+                <p class="card-text text-muted">Black/Gym Red-White</p>
+                <div class="mb-3">
+                    <strong style="color: var(--primary-red);">$140.00</strong>
+                    <span class="text-muted ms-2">Retail Price</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-bell me-2"></i>Notify Me
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Release 4 -->
+    <div class="col-lg-4 col-md-6 mb-4 release-item" data-brand="nike" data-week="next-week" data-date="2024-02-03">
+        <div class="card h-100">
+            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 250px; background-color: #f8f9fa; position: relative;">
+                <i class="fas fa-bolt fa-4x" style="color: var(--primary-red);"></i>
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge bg-info">Collaboration</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="text-muted mb-0">NIKE X TRAVIS SCOTT</h6>
+                    <span class="badge" style="background-color: var(--primary-red);">Feb 3</span>
+                </div>
+                <h5 class="card-title" style="color: var(--primary-black);">Air Max 1 "Cactus Jack"</h5>
+                <p class="card-text text-muted">Wheat/Dark Mocha-Black</p>
+                <div class="mb-3">
+                    <strong style="color: var(--primary-red);">$150.00</strong>
+                    <span class="text-muted ms-2">Retail Price</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-bell me-2"></i>Notify Me
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Release 5 -->
+    <div class="col-lg-4 col-md-6 mb-4 release-item" data-brand="jordan" data-week="this-month" data-date="2024-02-10">
+        <div class="card h-100">
+            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 250px; background-color: #f8f9fa; position: relative;">
+                <i class="fas fa-basketball-ball fa-4x" style="color: var(--primary-red);"></i>
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge bg-secondary">Retro</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="text-muted mb-0">JORDAN BRAND</h6>
+                    <span class="badge" style="background-color: var(--primary-red);">Feb 10</span>
+                </div>
+                <h5 class="card-title" style="color: var(--primary-black);">Air Jordan 11 "Cherry"</h5>
+                <p class="card-text text-muted">White/Varsity Red-Black</p>
+                <div class="mb-3">
+                    <strong style="color: var(--primary-red);">$220.00</strong>
+                    <span class="text-muted ms-2">Retail Price</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-bell me-2"></i>Notify Me
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Release 6 -->
+    <div class="col-lg-4 col-md-6 mb-4 release-item" data-brand="nike" data-week="this-month" data-date="2024-02-14">
+        <div class="card h-100">
+            <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 250px; background-color: #f8f9fa; position: relative;">
+                <i class="fas fa-heart fa-4x" style="color: var(--primary-red);"></i>
+                <div class="position-absolute top-0 end-0 m-3">
+                    <span class="badge" style="background-color: var(--primary-red);">Valentine's</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h6 class="text-muted mb-0">NIKE</h6>
+                    <span class="badge" style="background-color: var(--primary-red);">Feb 14</span>
+                </div>
+                <h5 class="card-title" style="color: var(--primary-black);">Nike Air Force 1 "Love Letter"</h5>
+                <p class="card-text text-muted">White/University Red-Pink</p>
+                <div class="mb-3">
+                    <strong style="color: var(--primary-red);">$110.00</strong>
+                    <span class="text-muted ms-2">Retail Price</span>
+                </div>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-bell me-2"></i>Notify Me
+                    </button>
+                    <button class="btn btn-outline-secondary btn-sm">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Release Tips -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(90deg, var(--primary-red), var(--primary-black)); color: white;">
+                <h5 class="mb-0">
+                    <i class="fas fa-lightbulb me-2"></i>Release Tips & Strategies
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-clock fa-2x mb-2" style="color: var(--primary-red);"></i>
+                            <h6 style="color: var(--primary-black);">Be Ready Early</h6>
+                            <p class="text-muted small">Log in 15 minutes before drop time</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-credit-card fa-2x mb-2" style="color: var(--primary-red);"></i>
+                            <h6 style="color: var(--primary-black);">Save Payment Info</h6>
+                            <p class="text-muted small">Pre-save your cards and addresses</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-mobile-alt fa-2x mb-2" style="color: var(--primary-red);"></i>
+                            <h6 style="color: var(--primary-black);">Use Multiple Devices</h6>
+                            <p class="text-muted small">Phone, tablet, and computer</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="text-center">
+                            <i class="fas fa-bell fa-2x mb-2" style="color: var(--primary-red);"></i>
+                            <h6 style="color: var(--primary-black);">Enable Notifications</h6>
+                            <p class="text-muted small">Get instant alerts for releases</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Newsletter Signup -->
+<div class="row mt-5">
+    <div class="col-md-8 mx-auto">
+        <div class="card text-center">
+            <div class="card-body p-5">
+                <h3 class="mb-3" style="color: var(--primary-black);">
+                    <i class="fas fa-envelope me-2" style="color: var(--primary-red);"></i>
+                    Never Miss a Drop
+                </h3>
+                <p class="lead mb-4" style="color: var(--primary-black);">
+                    Subscribe to get exclusive early access and release notifications
+                </p>
+                <div class="input-group mb-3">
+                    <input type="email" class="form-control" placeholder="Enter your email address">
+                    <button class="btn btn-primary" type="button">
+                        <i class="fas fa-paper-plane me-2"></i>Subscribe
+                    </button>
+                </div>
+                <small class="text-muted">Join 25,000+ sneakerheads getting the latest drops first</small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Release filtering
+    document.querySelectorAll('.release-filter').forEach(button => {
+        button.addEventListener('click', function() {
+            // Remove active class from all buttons
+            document.querySelectorAll('.release-filter').forEach(btn => {
+                btn.classList.remove('active', 'btn-primary');
+                btn.classList.add('btn-outline-primary');
+            });
+            
+            // Add active class to clicked button
+            this.classList.remove('btn-outline-primary');
+            this.classList.add('btn-primary', 'active');
+            
+            const filter = this.dataset.filter;
+            const releases = document.querySelectorAll('.release-item');
+            
+            releases.forEach(release => {
+                const brand = release.dataset.brand;
+                const week = release.dataset.week;
+                
+                let show = false;
+                
+                switch(filter) {
+                    case 'all':
+                        show = true;
+                        break;
+                    case 'this-week':
+                        show = week === 'this-week';
+                        break;
+                    case 'next-week':
+                        show = week === 'next-week';
+                        break;
+                    case 'this-month':
+                        show = week === 'this-month';
+                        break;
+                    case 'jordan':
+                        show = brand === 'jordan';
+                        break;
+                    case 'nike':
+                        show = brand === 'nike';
+                        break;
+                }
+                
+                if (show) {
+                    release.style.display = 'block';
+                } else {
+                    release.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // Countdown timer (demo - would be dynamic in real app)
+    function updateCountdown() {
+        // This would calculate actual time to release in a real app
+        const days = document.getElementById('days');
+        const hours = document.getElementById('hours');
+        const minutes = document.getElementById('minutes');
+        const seconds = document.getElementById('seconds');
+        
+        // Demo animation - decrements seconds
+        let currentSeconds = parseInt(seconds.textContent);
+        currentSeconds = currentSeconds > 0 ? currentSeconds - 1 : 59;
+        
+        if (currentSeconds === 59) {
+            let currentMinutes = parseInt(minutes.textContent);
+            currentMinutes = currentMinutes > 0 ? currentMinutes - 1 : 59;
+            minutes.textContent = currentMinutes.toString().padStart(2, '0');
+            
+            if (currentMinutes === 59) {
+                let currentHours = parseInt(hours.textContent);
+                currentHours = currentHours > 0 ? currentHours - 1 : 23;
+                hours.textContent = currentHours.toString().padStart(2, '0');
+                
+                if (currentHours === 23) {
+                    let currentDays = parseInt(days.textContent);
+                    currentDays = currentDays > 0 ? currentDays - 1 : 0;
+                    days.textContent = currentDays.toString().padStart(2, '0');
+                }
+            }
+        }
+        
+        seconds.textContent = currentSeconds.toString().padStart(2, '0');
+    }
+    
+    // Update countdown every second
+    setInterval(updateCountdown, 1000);
+</script>
+{% endblock %}

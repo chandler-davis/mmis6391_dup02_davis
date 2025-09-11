@@ -1,7 +1,147 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>About</h1>
-<br>
-<p>This website is designed to display example data tables using Pandas and Flask operations. Users can perform basic CRUD operations to add, manipulate, and sort records. A calculation of average points per player will also be available.</p>
+<div class="row">
+    <div class="col-12">
+        <h1 class="text-center mb-4" style="color: var(--primary-black);">
+            <i class="fas fa-info-circle me-3" style="color: var(--primary-red);"></i>
+            About Chandler's Sneaker Vault
+        </h1>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card mb-5">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <i class="fas fa-shoe-prints fa-4x mb-3" style="color: var(--primary-red);"></i>
+                    <h2 style="color: var(--primary-black);">Our Story</h2>
+                </div>
+                
+                <p class="lead text-center mb-4" style="color: var(--primary-black);">
+                    Welcome to Chandler's Sneaker Vault - where passion meets authenticity in the world of premium footwear.
+                </p>
+                
+                <p style="color: var(--primary-black); line-height: 1.8;">
+                    Founded with a deep love for sneaker culture, Chandler's Sneaker Vault has become a trusted destination for 
+                    sneaker enthusiasts, collectors, and fashion-forward individuals seeking authentic, high-quality footwear. 
+                    Our journey began with a simple mission: to curate the finest selection of sneakers from the most respected 
+                    brands in the industry.
+                </p>
+                
+                <p style="color: var(--primary-black); line-height: 1.8;">
+                    At our vault, every sneaker tells a story. From iconic Air Jordan retros that shaped basketball culture 
+                    to cutting-edge Nike innovations that push the boundaries of performance, we carefully select each pair 
+                    to ensure it meets our strict standards of authenticity and quality.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-certificate fa-3x mb-3" style="color: var(--primary-red);"></i>
+                <h4 style="color: var(--primary-black);">100% Authentic</h4>
+                <p>Every sneaker in our vault is guaranteed authentic. We partner directly with authorized retailers and use advanced authentication processes.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-star fa-3x mb-3" style="color: var(--primary-red);"></i>
+                <h4 style="color: var(--primary-black);">Premium Quality</h4>
+                <p>We curate only the finest sneakers from top brands, ensuring each pair meets our high standards for quality and craftsmanship.</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x mb-3" style="color: var(--primary-red);"></i>
+                <h4 style="color: var(--primary-black);">Community Driven</h4>
+                <p>Built by sneakerheads, for sneakerheads. We understand the culture and passion that drives the sneaker community.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(90deg, var(--primary-red), var(--primary-black)); color: white;">
+                <h5 class="mb-0">
+                    <i class="fas fa-bullseye me-2"></i>Our Mission
+                </h5>
+            </div>
+            <div class="card-body">
+                <p style="color: var(--primary-black);">
+                    To provide sneaker enthusiasts with access to the most coveted and authentic footwear while fostering 
+                    a community that celebrates sneaker culture, craftsmanship, and individual style.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(90deg, var(--primary-red), var(--primary-black)); color: white;">
+                <h5 class="mb-0">
+                    <i class="fas fa-eye me-2"></i>Our Vision
+                </h5>
+            </div>
+            <div class="card-body">
+                <p style="color: var(--primary-black);">
+                    To become the premier destination for authentic sneakers, known for our exceptional curation, 
+                    unmatched customer service, and deep respect for sneaker culture and heritage.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body text-center p-5" style="background: linear-gradient(135deg, var(--light-red) 0%, #ffffff 50%, var(--light-black) 100%);">
+                <h3 class="mb-4" style="color: var(--primary-black);">
+                    <i class="fas fa-handshake me-2" style="color: var(--primary-red);"></i>
+                    Join the Vault Community
+                </h3>
+                <p class="lead mb-4" style="color: var(--primary-black);">
+                    Whether you're a seasoned collector or just starting your sneaker journey, 
+                    you'll find your next favorite pair in our carefully curated collection.
+                </p>
+                <div class="row">
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 style="color: var(--primary-red);">500+</h4>
+                        <p style="color: var(--primary-black);">Sneaker Models</p>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 style="color: var(--primary-red);">50+</h4>
+                        <p style="color: var(--primary-black);">Premium Brands</p>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 style="color: var(--primary-red);">10K+</h4>
+                        <p style="color: var(--primary-black);">Happy Customers</p>
+                    </div>
+                    <div class="col-md-3 col-6 mb-3">
+                        <h4 style="color: var(--primary-red);">100%</h4>
+                        <p style="color: var(--primary-black);">Authentic Guarantee</p>
+                    </div>
+                </div>
+                <a href="{{ url_for('shop') }}" class="btn btn-primary btn-lg mt-3">
+                    <i class="fas fa-shopping-bag me-2"></i>
+                    Start Shopping
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

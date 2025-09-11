@@ -1,0 +1,343 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="text-center mb-4" style="color: var(--primary-black);">
+            <i class="fas fa-receipt me-3" style="color: var(--primary-red);"></i>
+            My Orders
+        </h1>
+        <p class="text-center lead mb-5" style="color: var(--primary-black);">
+            Track your sneaker purchases and order history
+        </p>
+    </div>
+</div>
+
+<!-- Order Stats Cards -->
+<div class="row mb-5">
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-shopping-cart fa-2x mb-2" style="color: var(--primary-red);"></i>
+                <h4 style="color: var(--primary-black);">12</h4>
+                <p class="text-muted">Total Orders</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-truck fa-2x mb-2" style="color: var(--primary-red);"></i>
+                <h4 style="color: var(--primary-black);">3</h4>
+                <p class="text-muted">In Transit</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-check-circle fa-2x mb-2" style="color: var(--primary-red);"></i>
+                <h4 style="color: var(--primary-black);">8</h4>
+                <p class="text-muted">Delivered</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-undo fa-2x mb-2" style="color: var(--primary-red);"></i>
+                <h4 style="color: var(--primary-black);">1</h4>
+                <p class="text-muted">Returns</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter and Sort Options -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="d-flex align-items-center">
+            <label for="statusFilter" class="form-label me-2 mb-0" style="color: var(--primary-black);">Filter by Status:</label>
+            <select class="form-select" id="statusFilter" style="max-width: 200px;">
+                <option value="all">All Orders</option>
+                <option value="pending">Pending</option>
+                <option value="processing">Processing</option>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="returned">Returned</option>
+            </select>
+        </div>
+    </div>
+    <div class="col-md-6 text-end">
+        <div class="d-flex align-items-center justify-content-end">
+            <label for="sortBy" class="form-label me-2 mb-0" style="color: var(--primary-black);">Sort by:</label>
+            <select class="form-select" id="sortBy" style="max-width: 200px;">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="price-low">Price: Low to High</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+<!-- Orders List -->
+<div class="row">
+    <div class="col-12">
+        <!-- Order 1 -->
+        <div class="card mb-4 order-item" data-status="delivered" data-date="2024-01-15" data-price="185">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #f8f9fa;">
+                <div>
+                    <h6 class="mb-1" style="color: var(--primary-black);">Order #ORD-2024-001</h6>
+                    <small class="text-muted">Placed on January 15, 2024</small>
+                </div>
+                <span class="badge bg-success">Delivered</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="d-flex align-items-center justify-content-center" style="height: 80px; background-color: #f8f9fa; border-radius: 8px;">
+                            <i class="fas fa-shoe-prints fa-2x" style="color: var(--primary-red);"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 style="color: var(--primary-black);">Air Jordan 1 Retro High "Chicago Reimagined"</h6>
+                        <p class="text-muted mb-1">Size: 10.5</p>
+                        <p class="text-muted mb-1">Color: White/Black/Red</p>
+                        <p class="text-muted">Quantity: 1</p>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <h5 style="color: var(--primary-red);">$185.00</h5>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <button class="btn btn-outline-primary btn-sm mb-2 w-100">Track Order</button>
+                        <button class="btn btn-outline-secondary btn-sm w-100">Reorder</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order 2 -->
+        <div class="card mb-4 order-item" data-status="shipped" data-date="2024-01-20" data-price="120">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #f8f9fa;">
+                <div>
+                    <h6 class="mb-1" style="color: var(--primary-black);">Order #ORD-2024-002</h6>
+                    <small class="text-muted">Placed on January 20, 2024</small>
+                </div>
+                <span class="badge" style="background-color: var(--primary-red);">Shipped</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="d-flex align-items-center justify-content-center" style="height: 80px; background-color: #f8f9fa; border-radius: 8px;">
+                            <i class="fas fa-running fa-2x" style="color: var(--primary-red);"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 style="color: var(--primary-black);">Nike Air Max 270 "Blue/White"</h6>
+                        <p class="text-muted mb-1">Size: 9.5</p>
+                        <p class="text-muted mb-1">Color: Blue/White</p>
+                        <p class="text-muted">Quantity: 1</p>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <h5 style="color: var(--primary-red);">$120.00</h5>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <button class="btn btn-primary btn-sm mb-2 w-100">Track Order</button>
+                        <small class="text-muted">Est. Delivery: Jan 25</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order 3 -->
+        <div class="card mb-4 order-item" data-status="processing" data-date="2024-01-22" data-price="95">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #f8f9fa;">
+                <div>
+                    <h6 class="mb-1" style="color: var(--primary-black);">Order #ORD-2024-003</h6>
+                    <small class="text-muted">Placed on January 22, 2024</small>
+                </div>
+                <span class="badge bg-warning">Processing</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="d-flex align-items-center justify-content-center" style="height: 80px; background-color: #f8f9fa; border-radius: 8px;">
+                            <i class="fas fa-shoe-prints fa-2x" style="color: var(--primary-red);"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 style="color: var(--primary-black);">Adidas Stan Smith "White/Green"</h6>
+                        <p class="text-muted mb-1">Size: 11</p>
+                        <p class="text-muted mb-1">Color: White/Green</p>
+                        <p class="text-muted">Quantity: 1</p>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <h5 style="color: var(--primary-red);">$95.00</h5>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <button class="btn btn-outline-primary btn-sm mb-2 w-100">View Details</button>
+                        <small class="text-muted">Processing...</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order 4 -->
+        <div class="card mb-4 order-item" data-status="delivered" data-date="2024-01-10" data-price="200">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #f8f9fa;">
+                <div>
+                    <h6 class="mb-1" style="color: var(--primary-black);">Order #ORD-2024-004</h6>
+                    <small class="text-muted">Placed on January 10, 2024</small>
+                </div>
+                <span class="badge bg-success">Delivered</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="d-flex align-items-center justify-content-center" style="height: 80px; background-color: #f8f9fa; border-radius: 8px;">
+                            <i class="fas fa-basketball-ball fa-2x" style="color: var(--primary-red);"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 style="color: var(--primary-black);">Air Jordan 4 Retro "Black Cat"</h6>
+                        <p class="text-muted mb-1">Size: 10</p>
+                        <p class="text-muted mb-1">Color: Black/Black</p>
+                        <p class="text-muted">Quantity: 1</p>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <h5 style="color: var(--primary-red);">$200.00</h5>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <button class="btn btn-outline-primary btn-sm mb-2 w-100">Review Product</button>
+                        <button class="btn btn-outline-secondary btn-sm w-100">Reorder</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order 5 -->
+        <div class="card mb-4 order-item" data-status="returned" data-date="2024-01-05" data-price="140">
+            <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #f8f9fa;">
+                <div>
+                    <h6 class="mb-1" style="color: var(--primary-black);">Order #ORD-2024-005</h6>
+                    <small class="text-muted">Placed on January 5, 2024</small>
+                </div>
+                <span class="badge bg-secondary">Returned</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-2">
+                        <div class="d-flex align-items-center justify-content-center" style="height: 80px; background-color: #f8f9fa; border-radius: 8px;">
+                            <i class="fas fa-running fa-2x" style="color: var(--primary-red);"></i>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 style="color: var(--primary-black);">New Balance 990v5 "Gray/White"</h6>
+                        <p class="text-muted mb-1">Size: 9 (Returned: Size issue)</p>
+                        <p class="text-muted mb-1">Color: Gray/White</p>
+                        <p class="text-muted">Quantity: 1</p>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <h5 style="color: var(--primary-red);">$140.00</h5>
+                        <small class="text-success">Refunded</small>
+                    </div>
+                    <div class="col-md-2 text-end">
+                        <button class="btn btn-outline-secondary btn-sm mb-2 w-100">Reorder (Size 9.5)</button>
+                        <small class="text-muted">Refund processed</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load More Button -->
+<div class="row mt-4">
+    <div class="col-12 text-center">
+        <button class="btn btn-outline-primary">Load More Orders</button>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header" style="background: linear-gradient(90deg, var(--primary-red), var(--primary-black)); color: white;">
+                <h5 class="mb-0">
+                    <i class="fas fa-bolt me-2"></i>Quick Actions
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a href="{{ url_for('shop') }}" class="btn btn-primary w-100">
+                            <i class="fas fa-shopping-bag me-2"></i>Continue Shopping
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-primary w-100">
+                            <i class="fas fa-heart me-2"></i>View Wishlist
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-primary w-100">
+                            <i class="fas fa-download me-2"></i>Download Invoices
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-outline-primary w-100">
+                            <i class="fas fa-headset me-2"></i>Contact Support
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Filter functionality
+    document.getElementById('statusFilter').addEventListener('change', function() {
+        const filterValue = this.value;
+        const orders = document.querySelectorAll('.order-item');
+        
+        orders.forEach(order => {
+            const status = order.dataset.status;
+            
+            if (filterValue === 'all' || status === filterValue) {
+                order.style.display = 'block';
+            } else {
+                order.style.display = 'none';
+            }
+        });
+    });
+
+    // Sort functionality
+    document.getElementById('sortBy').addEventListener('change', function() {
+        const sortValue = this.value;
+        const ordersContainer = document.querySelector('.row .col-12');
+        const orders = Array.from(document.querySelectorAll('.order-item'));
+        
+        orders.sort((a, b) => {
+            switch (sortValue) {
+                case 'newest':
+                    return new Date(b.dataset.date) - new Date(a.dataset.date);
+                case 'oldest':
+                    return new Date(a.dataset.date) - new Date(b.dataset.date);
+                case 'price-high':
+                    return parseFloat(b.dataset.price) - parseFloat(a.dataset.price);
+                case 'price-low':
+                    return parseFloat(a.dataset.price) - parseFloat(b.dataset.price);
+                default:
+                    return 0;
+            }
+        });
+        
+        // Re-append sorted orders
+        orders.forEach(order => ordersContainer.appendChild(order));
+    });
+</script>
+{% endblock %}
