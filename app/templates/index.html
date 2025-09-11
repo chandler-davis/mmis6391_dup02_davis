@@ -4,46 +4,58 @@
 
 <div class="text-center">
     <div class="card shadow-lg p-5 mb-5">
-        <h1 class="display-4 mb-3">
-            <i class="fas fa-graduation-cap me-3"></i>Georgia College & State University
+        <h1 class="display-4 mb-3" style="color: var(--bred-black);">
+            <i class="fas fa-shoe-prints me-3" style="color: var(--bred-red);"></i>Chandler's Sneaker Vault
         </h1>
-        <h2 class="h3 text-muted mb-4">MIS Flask Starter Kit</h2>
+        <h2 class="h3 text-muted mb-4">Premium Authentic Sneakers</h2>
         
-        <p class="lead mb-4">Welcome to GCSU's Flask development environment! This starter kit provides a foundation for building web applications using Python and Flask.</p>
+        <p class="lead mb-4" style="color: var(--bred-black);">Welcome to the ultimate destination for sneaker enthusiasts! Discover rare finds, exclusive releases, and timeless classics in our carefully curated collection.</p>
         
         <div class="row justify-content-center mb-4">
             <div class="col-md-10">
-                <p class="mb-0">Georgia College & State University, located in Milledgeville, Georgia, is a public liberal arts university known for its commitment to undergraduate education and student success. Our MIS program prepares students with practical skills in software development, data analysis, and modern web technologies for business applications.</p>
+                <p class="mb-0" style="color: var(--bred-black);">At Chandler's Sneaker Vault, we bridge the gap between sneaker culture and authentic craftsmanship. From legendary Air Jordans to innovative performance shoes, every pair in our vault tells a story of style, heritage, and passion for the finest footwear.</p>
             </div>
         </div>
         
         <div class="row justify-content-center">
-            <div class="col-md-6 mb-3">
+            <div class="col-md-4 mb-3">
                 <div class="card h-100">
                     <div class="card-body text-center">
-                        <i class="fas fa-code fa-3x mb-3" style="color: var(--gcsu-blue);"></i>
-                        <h5 class="card-title">Modern Development</h5>
-                        <p class="card-text">Built with Flask, Bootstrap, and modern web technologies for responsive design.</p>
+                        <i class="fas fa-certificate fa-3x mb-3" style="color: var(--bred-red);"></i>
+                        <h5 class="card-title" style="color: var(--bred-black);">100% Authentic</h5>
+                        <p class="card-text">Every sneaker verified for authenticity with our rigorous authentication process.</p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 mb-3">
+            <div class="col-md-4 mb-3">
                 <div class="card h-100">
                     <div class="card-body text-center">
-                        <i class="fas fa-database fa-3x mb-3" style="color: var(--gcsu-green);"></i>
-                        <h5 class="card-title">Database Ready</h5>
-                        <p class="card-text">Pre-configured for MySQL/PostgreSQL with example CRUD operations.</p>
+                        <i class="fas fa-fire fa-3x mb-3" style="color: var(--bred-red);"></i>
+                        <h5 class="card-title" style="color: var(--bred-black);">Latest Releases</h5>
+                        <p class="card-text">Stay ahead with exclusive drops and limited edition releases from top brands.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-crown fa-3x mb-3" style="color: var(--bred-red);"></i>
+                        <h5 class="card-title" style="color: var(--bred-black);">Premium Collection</h5>
+                        <p class="card-text">Curated selection of rare, vintage, and high-end sneakers for true collectors.</p>
                     </div>
                 </div>
             </div>
         </div>
         
         <div class="mt-4">
-            <a href="{{ url_for('examples.show_examples') }}" class="btn btn-primary btn-lg me-3">
-                <i class="fas fa-eye me-2"></i>View Examples
+            <a href="{{ url_for('shop') }}" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-shopping-bag me-2"></i>Shop Collection
+            </a>
+            <a href="{{ url_for('releases') }}" class="btn btn-outline-secondary btn-lg me-3">
+                <i class="fas fa-calendar-alt me-2"></i>Upcoming Releases
             </a>
             <a href="{{ url_for('about') }}" class="btn btn-outline-secondary btn-lg">
-                <i class="fas fa-info-circle me-2"></i>Learn More
+                <i class="fas fa-info-circle me-2"></i>Our Story
             </a>
         </div>
     </div>
@@ -56,16 +68,16 @@
     }
     
     .btn-outline-secondary {
-        border-color: var(--gcsu-blue);
-        color: var(--gcsu-blue);
+        border-color: var(--bred-red);
+        color: var(--bred-red);
     }
     
     .btn-outline-secondary:hover {
-        background-color: var(--gcsu-blue);
-        border-color: var(--gcsu-blue);
+        background-color: var(--bred-red);
+        border-color: var(--bred-red);
         color: white;
         transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 51, 153, 0.3);
+        box-shadow: 0 4px 8px rgba(220, 20, 60, 0.3);
     }
 </style>
 

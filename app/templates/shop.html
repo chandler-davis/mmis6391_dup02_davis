@@ -191,8 +191,8 @@
 
             <div class="col-lg-4 col-md-6 mb-4 product-item" data-brand="adidas" data-price="95" data-category="lifestyle" data-color="white">
                 <div class="card h-100 product-card">
-                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa;">
-                        <i class="fas fa-shoe-prints fa-3x" style="color: var(--primary-red);"></i>
+                    <div class="card-img-top d-flex align-items-center justify-content-center" style="height: 200px; background-color: #f8f9fa; overflow: hidden;">
+                        <img src="{{ url_for('static', filename='images/stan smith.avif') }}" alt="Adidas Stan Smith" style="width: 100%; height: 100%; object-fit: cover;">
                     </div>
                     <div class="card-body">
                         <h5 class="card-title" style="color: var(--primary-black);">Adidas Stan Smith</h5>
